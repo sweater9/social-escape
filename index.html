@@ -1,163 +1,258 @@
-{\rtf1\ansi\ansicpg1252\cocoartf2870
-\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
-{\colortbl;\red255\green255\blue255;}
-{\*\expandedcolortbl;;}
-\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
-\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Quick polite exit lines for awkward social situations — generate and copy an excuse in one tap." />
+  <title>Social Escape Route</title>
 
-\f0\fs24 \cf0 <!DOCTYPE html>\
-<html lang="en">\
-<head>\
-    <meta charset="UTF-8">\
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
-    <title>Awkward Social Out</title>\
-    <style>\
-        * \{\
-            box-sizing: border-box;\
-            margin: 0;\
-            padding: 0;\
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;\
-        \}\
-        body \{\
-            background-color: #121214;\
-            color: #ffffff;\
-            display: flex;\
-            justify-content: center;\
-            align-items: center;\
-            min-height: 100vh;\
-            padding: 20px;\
-        \}\
-        .container \{\
-            width: 100%;\
-            max-width: 400px;\
-            background: #1a1a1e;\
-            padding: 30px 24px;\
-            border-radius: 24px;\
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);\
-            text-align: center;\
-        \}\
-        h1 \{\
-            font-size: 24px;\
-            margin-bottom: 8px;\
-            color: #ff4a5a;\
-        \}\
-        p.subtitle \{\
-            color: #a0a0a5;\
-            font-size: 14px;\
-            margin-bottom: 24px;\
-        \}\
-        .grid \{\
-            display: grid;\
-            grid-template-columns: 1fr 1fr;\
-            gap: 12px;\
-            margin-bottom: 24px;\
-        \}\
-        button.cat-btn \{\
-            background: #2a2a30;\
-            color: white;\
-            border: none;\
-            padding: 16px;\
-            border-radius: 14px;\
-            font-weight: 600;\
-            font-size: 14px;\
-            cursor: pointer;\
-            transition: transform 0.1s, background 0.2s;\
-        \}\
-        button.cat-btn:active \{\
-            transform: scale(0.95);\
-            background: #ff4a5a;\
-        \}\
-        .output-box \{\
-            background: #121214;\
-            border: 1px solid #2a2a30;\
-            padding: 20px;\
-            border-radius: 16px;\
-            min-height: 100px;\
-            display: flex;\
-            align-items: center;\
-            justify-content: center;\
-            font-size: 15px;\
-            line-height: 1.5;\
-            color: #e1e1e6;\
-            margin-bottom: 16px;\
-        \}\
-        button.copy-btn \{\
-            width: 100%;\
-            background: #ff4a5a;\
-            color: white;\
-            border: none;\
-            padding: 14px;\
-            border-radius: 12px;\
-            font-weight: bold;\
-            font-size: 16px;\
-            cursor: pointer;\
-            display: none;\
-        \}\
-        button.copy-btn:hover \{\
-            background: #e03e4d;\
-        \}\
-    </style>\
-</head>\
-<body>\
-\
-<div class="container">\
-    <h1>Social Escape Route</h1>\
-    <p class="subtitle">Tap your emergency. Copy your excuse.</p>\
-    \
-    <div class="grid">\
-        <button class="cat-btn" onclick="getExcuse('date')">\uc0\u10060  Bad Date</button>\
-        <button class="cat-btn" onclick="getExcuse('neighbor')">\uc0\u55356 \u57313  Neighbor</button>\
-        <button class="cat-btn" onclick="getExcuse('work')">\uc0\u55357 \u56508  Work Event</button>\
-        <button class="cat-btn" onclick="getExcuse('family')">\uc0\u55357 \u56426  Family</button>\
-    </div>\
-\
-    <div class="output-box" id="excuseDisplay">\
-        Select a panic button above to generate a polite exit script...\
-    </div>\
-\
-    <button class="copy-btn" id="copyBtn" onclick="copyText()">Copy Text</button>\
-</div>\
-\
-<script>\
-    const database = \{\
-        date: [\
-            "My roommate just texted, their key snapped in the lock and I'm the only one with a spare. I have to head back right now, so sorry!",\
-            "I totally forgot my sister is flying in tonight and I promised to pick her up from the transit station. I need to run!",\
-            "I just checked my bank app and there's a weird fraud alert freeze on my card, I need to get home and call support immediately."\
-        ],\
-        neighbor: [\
-            "Oh look at the time, I left a pot simmering on the stove with a timer, I have exactly five minutes to get back inside!",\
-            "I'm right in the middle of a major laundry cycle and need to move things to the dryer before it locks up.",\
-            "I have an online grocery delivery arriving in ten minutes and they require a signature at the door."\
-        ],\
-        work: [\
-            "Excuse me for a second, I see my department head just walked past and I promised to hand off a project brief before they leave.",\
-            "I just got an emergency ping from our system engineer, one of our digital pipelines went down and I need to login.",\
-            "I have an early presentation deck to finalize for tomorrow morning, so I must go prep my notes."\
-        ],\
-        family: [\
-            "I promised a friend I'd help them virtually troubleshoot a laptop issue tonight before their morning interview.",\
-            "My early morning alarm is set for 5:00 AM for a strict physical therapy appointment, so I have to turn in.",\
-            "I'm expecting an international call from a relative in a completely different time zone in fifteen minutes."\
-        ]\
-    \};\
-\
-    function getExcuse(category) \{\
-        const list = database[category];\
-        const randomExcuse = list[Math.floor(Math.random() * list.length)];\
-        \
-        document.getElementById('excuseDisplay').innerText = randomExcuse;\
-        document.getElementById('copyBtn').style.display = 'block';\
-        document.getElementById('copyBtn').innerText = 'Copy Text';\
-    \}\
-\
-    function copyText() \{\
-        const text = document.getElementById('excuseDisplay').innerText;\
-        navigator.clipboard.writeText(text);\
-        document.getElementById('copyBtn').innerText = '\uc0\u10003  Copied!';\
-    \}\
-</script>\
-\
-</body>\
-</html>\
-}
+  <style>
+    :root{
+      --bg:#121214;
+      --panel:#1a1a1e;
+      --muted:#a0a0a5;
+      --accent:#ff4a5a;
+      --surface:#2a2a30;
+      --text:#e1e1e6;
+      --radius:14px;
+      --max-width:420px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      background:var(--panel);
+      padding:28px;
+      border-radius:24px;
+      box-shadow:0 8px 32px rgba(0,0,0,0.5);
+      text-align:center;
+    }
+
+    h1{
+      font-size:20px;
+      margin:0 0 6px;
+      color:var(--accent);
+    }
+
+    p.subtitle{
+      margin:0 0 20px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      margin-bottom:20px;
+    }
+
+    button.cat-btn{
+      appearance:none;
+      -webkit-appearance:none;
+      border:0;
+      background:var(--surface);
+      color:var(--text);
+      padding:14px;
+      border-radius:12px;
+      font-weight:600;
+      font-size:14px;
+      cursor:pointer;
+      transition:transform .08s ease, background .15s ease;
+    }
+    button.cat-btn:active{transform:scale(.98)}
+    button.cat-btn:focus{outline:3px solid rgba(255,74,90,.18); outline-offset:2px}
+    button.cat-btn .emoji{margin-right:8px}
+
+    .output-box{
+      background:var(--bg);
+      border:1px solid var(--surface);
+      padding:18px;
+      border-radius:16px;
+      min-height:96px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:15px;
+      line-height:1.4;
+      color:var(--text);
+      margin-bottom:14px;
+      text-align:left;
+      white-space:pre-wrap;
+      word-break:break-word;
+    }
+
+    button.copy-btn{
+      width:100%;
+      background:var(--accent);
+      color:#fff;
+      border:0;
+      padding:12px;
+      border-radius:12px;
+      font-weight:700;
+      font-size:15px;
+      cursor:pointer;
+      display:block;
+    }
+    button.copy-btn:disabled{opacity:.6; cursor:not-allowed}
+    button.copy-btn:focus{outline:3px solid rgba(0,0,0,.12); outline-offset:2px}
+
+    /* small accessibility helper */
+    .sr-only{
+      position:absolute!important;
+      height:1px;width:1px;
+      overflow:hidden;clip:rect(1px,1px,1px,1px);
+      white-space:nowrap;border:0;padding:0;margin:-1px;
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      button.cat-btn, button.copy-btn{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <h1>Social Escape Route</h1>
+    <p class="subtitle">Tap your emergency. Copy your excuse.</p>
+
+    <div class="grid" role="list">
+      <button type="button" class="cat-btn" data-category="date" aria-label="Bad Date" role="listitem"><span class="emoji">💔</span>Bad Date</button>
+      <button type="button" class="cat-btn" data-category="neighbor" aria-label="Neighbor" role="listitem"><span class="emoji">🏘️</span>Neighbor</button>
+      <button type="button" class="cat-btn" data-category="work" aria-label="Work Event" role="listitem"><span class="emoji">💼</span>Work Event</button>
+      <button type="button" class="cat-btn" data-category="family" aria-label="Family" role="listitem"><span class="emoji">👪</span>Family</button>
+    </div>
+
+    <div id="excuseDisplay" class="output-box" role="status" aria-live="polite">
+      Select a panic button above to generate a polite exit script...
+    </div>
+
+    <button id="copyBtn" class="copy-btn" type="button" disabled aria-disabled="true">Copy text</button>
+
+    <p class="sr-only" id="feedback" aria-live="assertive"></p>
+
+    <noscript>
+      <div style="margin-top:12px;color:var(--muted);font-size:13px">
+        JavaScript is required to generate and copy excuses. Please enable JavaScript.
+      </div>
+    </noscript>
+  </div>
+
+  <script>
+    (function(){
+      const DATABASE = {
+        date: [
+          "My roommate just texted — their key snapped in the lock and I'm the only one with a spare. I need to head back right now, sorry!",
+          "I completely forgot my sister is flying in tonight; I promised to pick her up from the station.",
+          "I just got a fraud alert on my bank account and need to call support immediately."
+        ],
+        neighbor: [
+          "I left a pot simmering on the stove and have to get home in five minutes to turn it off.",
+          "My laundry is mid-cycle and I need to move it to the dryer before it locks up.",
+          "My grocery delivery requires a signature and they'll be there any minute."
+        ],
+        work: [
+          "Sorry — my department head just walked past and I promised to hand off a brief before they leave.",
+          "I got an emergency ping from the engineer: one of our pipelines went down and I need to login.",
+          "I have a presentation to finalize for tomorrow morning and must prep my notes now."
+        ],
+        family: [
+          "I promised a friend I'd help troubleshoot their laptop before their early interview tomorrow.",
+          "I'm on a strict physical-therapy schedule and need to turn in early for a 5:00 AM appointment.",
+          "I'm expecting an important international call from a relative in about 15 minutes."
+        ]
+      };
+
+      const display = document.getElementById('excuseDisplay');
+      const copyBtn = document.getElementById('copyBtn');
+      const feedback = document.getElementById('feedback');
+
+      function randomFrom(array){
+        return array[Math.floor(Math.random()*array.length)];
+      }
+
+      function setMessage(text){
+        display.textContent = text || '—';
+        if(text){
+          copyBtn.disabled = false;
+          copyBtn.setAttribute('aria-disabled','false');
+        } else {
+          copyBtn.disabled = true;
+          copyBtn.setAttribute('aria-disabled','true');
+        }
+      }
+
+      function handleCategory(cat){
+        if(!cat || !DATABASE[cat] || DATABASE[cat].length===0){
+          console.warn('Unknown or empty category:',cat);
+          setMessage("Sorry, I couldn't find an excuse for that category.");
+          return;
+        }
+        setMessage(randomFrom(DATABASE[cat]));
+      }
+
+      // event delegation for category buttons
+      document.querySelector('.grid').addEventListener('click', function(ev){
+        const btn = ev.target.closest('button.cat-btn');
+        if(!btn) return;
+        const cat = btn.dataset.category;
+        handleCategory(cat);
+        // move focus to copy button for quick keyboard copying
+        copyBtn.focus({preventScroll:true});
+      });
+
+      // copy to clipboard with fallback
+      async function copyText(){
+        const text = display.textContent && display.textContent.trim();
+        if(!text) return;
+        try{
+          if(navigator.clipboard && navigator.clipboard.writeText){
+            await navigator.clipboard.writeText(text);
+          } else {
+            // fallback: legacy execCommand
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly','');
+            ta.style.position = 'absolute';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          // accessible feedback
+          const prev = copyBtn.textContent;
+          copyBtn.textContent = '✔ Copied!';
+          feedback.textContent = 'Excuse copied to clipboard.';
+          setTimeout(()=>{
+            copyBtn.textContent = prev;
+            feedback.textContent = '';
+          }, 1800);
+        } catch(err){
+          console.error('Copy failed',err);
+          feedback.textContent = 'Could not copy automatically. Select and copy manually.';
+        }
+      }
+
+      copyBtn.addEventListener('click', copyText);
+
+      // initialize: disable copy if default message
+      setMessage('Select a panic button above to generate a polite exit script...');
+    })();
+  </script>
+</body>
+</html>
